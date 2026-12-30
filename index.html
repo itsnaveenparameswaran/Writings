@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://img.youtube.com; media-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="robots" content="noai, noimageai" />
+  <title>Naveen Parameswaran — Writer &amp; Screen Stories</title>
+
+  <!-- Clean Literary Fonts (English + Malayalam) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+Malayalam:wght@400;500&family=Noto+Serif+Malayalam:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       COLORS & FONTS (Soft Cool Mist + Emerald Jade Theme)
+       ============================================================ */
+    :root {
+      --bg: #F1F5F9;           /* Soft cool mist */
+      --bg-subtle: #E4ECF4;    /* Tinted slate surface */
+      --text: #131B2E;         /* Deep navy ink */
+      --muted: #55627A;        /* Cool editorial slate */
+      --border: #D1DCE8;       /* Crisp hairline border */
+      --accent: #0F766E;       /* Vibrant emerald-jade accent */
+      --accent-hover: #0B5953; /* Deep emerald on hover */
+      --accent-soft: rgba(15, 118, 110, 0.08);
+      --font-serif: 'Newsreader', 'Noto Serif Malayalam', Georgia, serif;
+      --font-sans: 'Inter', 'Noto Sans Malayalam', system-ui, sans-serif;
+    }
+
+    body.night {
+      --bg: #0F141E;
+      --bg-subtle: #171F2E;
+      --text: #E9EEF7;
+      --muted: #93A1BA;
+      --border: #253044;
+      --accent: #2DD4BF;
+      --accent-hover: #14B8A6;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-serif);
+      line-height: 1.75;
+      transition: background 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* ================= HEADER ================= */
+    header {
+      padding: 36px 0 28px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 48px;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .site-name {
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+    }
+
+    nav a, nav button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: inherit;
+      padding: 2px 0;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover, nav button:hover {
+      color: var(--accent);
+    }
+
+    nav a.active {
+      color: var(--text);
+      border-bottom: 1px solid var(--accent);
+    }
+
+    /* ================= INTRO & FILTERS ================= */
+    .intro {
+      margin-bottom: 42px;
+    }
+
+    .intro p {
+      font-size: 1.25rem;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .filters {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+    }
+
+    .filter-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px 0;
+      font-family: inherit;
+      font-size: inherit;
+      transition: color 0.2s;
+    }
+
+    .filter-btn:hover { color: var(--text); }
+    .filter-btn.active {
+      color: var(--accent);
+      font-weight: 500;
+      border-bottom: 1px solid var(--accent);
+    }
+
+    /* ================= STORY LIST ================= */
+    .story-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .story-item {
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .story-item:last-child {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .story-meta {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .story-title {
+      font-size: 1.55rem;
+      font-weight: 500;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      transition: color 0.2s ease;
+    }
+
+    .story-item:hover .story-title {
+      color: var(--accent);
+    }
+
+    .story-excerpt {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+
+    .read-more {
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      color: var(--accent);
+    }
+
+    /* ================= SINGLE STORY READER ================= */
+    #viewReader {
+      max-width: 740px;
+      margin: 0 auto;
+      padding-top: 38px;
+    }
+
+    .reader-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .lang-pill-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: var(--font-sans);
+    }
+
+    .lang-pill-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 5px 11px;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .lang-pill-btn:hover { color: var(--accent); }
+    .lang-pill-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .back-link {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: none;
+      margin-bottom: 32px;
+      cursor: pointer;
+    }
+    .back-link:hover { color: var(--accent); }
+
+    .article-header {
+      margin-bottom: 36px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .article-title {
+      font-size: 2.15rem;
+      font-weight: 500;
+      line-height: 1.25;
+      margin: 10px 0 14px;
+    }
+
+    .article-logline {
+      font-style: italic;
+      font-size: 1.12rem;
+      color: var(--muted);
+    }
+
+    .reader-cover {
+      margin: 0 0 34px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      aspect-ratio: 16 / 9;
+    }
+
+    .reader-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      display: block;
+    }
+
+    .article-body p {
+      font-size: 1.18rem;
+      line-height: 1.9;
+      margin-bottom: 22px;
+    }
+
+    .article-body hr {
+      border: none;
+      text-align: center;
+      margin: 34px 0;
+    }
+    .article-body hr::before {
+      content: "•  •  •";
+      color: var(--muted);
+      letter-spacing: 6px;
+    }
+
+    .article-footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+    }
+
+    .copy-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.84rem;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .copy-btn:active { transform: scale(0.98); }
+
+    /* ================= FOOTER ================= */
+    footer {
+      margin-top: 72px;
+      padding: 28px 0 48px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 560px) {
+      .article-title { font-size: 1.7rem; }
+      .story-title { font-size: 1.35rem; }
+      header { padding: 26px 0 20px; margin-bottom: 34px; }
+    }
+
+    /* ================= PORTFOLIO LAYOUT ================= */
+
+    body { line-height: 1.65; }
+
+    .container {
+      max-width: 1160px;
+      padding: 0 36px;
+    }
+
+    header {
+      padding: 24px 0;
+      margin-bottom: 0;
+      border-bottom-color: var(--border);
+    }
+
+    .site-name { font-size: 1.1rem; }
+
+    nav {
+      gap: 28px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    nav a.active { border-bottom-width: 2px; }
+
+    .hero {
+      padding: 62px 0 68px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-copy { max-width: 650px; }
+
+    .eyebrow, .section-kicker {
+      color: var(--accent);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 20px 0 18px;
+      font-size: clamp(3.6rem, 8vw, 7rem);
+      font-weight: 500;
+      letter-spacing: -0.065em;
+      line-height: 0.91;
+    }
+
+    .hero h1 em {
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    .intro {
+      max-width: 590px;
+      margin: 0;
+    }
+
+    .intro p {
+      color: var(--muted);
+      font-size: clamp(1.12rem, 1.8vw, 1.35rem);
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 22px;
+      margin-top: 30px;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+    }
+
+    .hero-actions a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .hero-actions .primary-link {
+      padding: 12px 17px;
+      background: var(--accent);
+      color: #ffffff;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .hero-actions .primary-link:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.22);
+    }
+    .hero-actions .primary-link:active { transform: translateY(0); box-shadow: none; }
+    .hero-actions .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .hero-actions .text-link:hover { color: var(--accent); transform: translateX(3px); }
+
+    .work-section { padding: 74px 0 56px; }
+
+    .work-section .section-heading {
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .hero-tagline {
+      margin-bottom: 18px;
+      color: var(--text);
+      font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+      font-weight: 500;
+      letter-spacing: -0.05em;
+      line-height: 1.05;
+    }
+
+    .hero-tagline em {
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .section-heading h2 {
+      margin-top: 8px;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 1.1;
+    }
+
+    .section-note {
+      max-width: 340px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+
+    .filters {
+      gap: 20px;
+      margin: 32px 0 18px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    .filter-btn { padding: 8px 0 12px; }
+
+    .story-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .story-item {
+      min-height: 240px;
+      padding: 28px 30px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      color: inherit;
+      text-decoration: none;
+      transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    body.night .story-item {
+      background: rgba(23, 31, 46, 0.55);
+    }
+
+    .story-item:hover {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.88);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(19, 27, 46, 0.05);
+    }
+
+    body.night .story-item:hover {
+      background: var(--bg-subtle);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .story-meta {
+      min-height: 0;
+      margin-bottom: 14px;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+    }
+
+    .story-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 7.5;
+      margin-bottom: 18px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+
+    .story-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .story-item:hover .story-thumb img {
+      transform: scale(1.025);
+    }
+
+    .story-title {
+      font-family: var(--font-serif);
+      margin-bottom: 12px;
+      font-size: clamp(1.45rem, 2.3vw, 1.85rem);
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+
+    .story-excerpt {
+      font-family: var(--font-sans);
+      min-height: 0;
+      font-size: 0.96rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+
+    .read-more {
+      margin-top: auto;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+
+    .story-item:hover .read-more { transform: translateX(5px); }
+
+    .story-upcoming {
+      min-height: 240px;
+      padding: 28px 30px;
+      background: rgba(228, 236, 244, 0.35);
+      border: 1px dotted var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      cursor: default;
+      transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+    }
+
+    body.night .story-upcoming {
+      background: rgba(23, 31, 46, 0.3);
+    }
+
+    .story-upcoming:hover {
+      border-color: var(--muted);
+      background: rgba(228, 236, 244, 0.55);
+      transform: translateY(-2px);
+    }
+
+    body.night .story-upcoming:hover {
+      background: rgba(23, 31, 46, 0.48);
+    }
+
+    .story-upcoming .story-thumb img {
+      object-position: center 45%;
+      opacity: 0.88;
+      transition: transform 0.35s ease, opacity 0.25s ease;
+    }
+
+    .story-upcoming:hover .story-thumb img {
+      transform: scale(1.025);
+      opacity: 0.96;
+    }
+
+    .story-upcoming .story-meta {
+      color: var(--muted);
+      opacity: 0.85;
+    }
+
+    .story-upcoming .story-title {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .story-upcoming .story-excerpt {
+      color: var(--muted);
+      opacity: 0.85;
+      margin-bottom: 0;
+    }
+
+    .profiles-section {
+      padding: 66px 0 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ================= SHORT FILMS ================= */
+    .films-section {
+      padding: 66px 0 56px;
+      border-top: 1px solid var(--border);
+    }
+
+    .film-list {
+      display: grid;
+      gap: 26px;
+      margin-top: 28px;
+    }
+
+    .film-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+      padding: 24px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      transition: border-color 0.2s ease;
+    }
+
+    .film-card:hover { border-color: var(--accent); }
+
+    .film-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0f141e;
+    }
+
+    .film-poster {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      display: block;
+    }
+
+    .film-poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .film-card:hover .film-poster img { transform: scale(1.03); }
+
+    .film-poster::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 20, 30, 0.55), rgba(15, 20, 30, 0.12));
+      transition: opacity 0.25s ease;
+    }
+
+    .film-play-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(19, 27, 46, 0.85);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      color: #ffffff;
+      font-size: 1.15rem;
+      padding-left: 3px;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .film-poster:hover .film-play-badge {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    .film-media iframe,
+    .film-media video {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #000000;
+      object-fit: contain;
+    }
+
+    .film-title {
+      font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .film-desc {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+
+    .film-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+    }
+
+    .film-play-btn {
+      padding: 11px 17px;
+      background: var(--accent);
+      border: none;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: inherit;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .film-play-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.22);
+    }
+    .film-play-btn:active { transform: translateY(0); box-shadow: none; }
+
+    .film-yt-link {
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .film-yt-link:hover { color: var(--accent); transform: translateX(2px); }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: 28px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+
+    .profile-card {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr) 24px;
+      align-items: center;
+      gap: 18px;
+      min-height: 104px;
+      padding: 20px 24px;
+      color: inherit;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .profile-card:hover { background: var(--bg); }
+    .profile-card:hover .profile-mark {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .profile-card:hover .profile-arrow { transform: translate(2px, -2px); }
+
+    .profile-mark {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--accent);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .profile-copy { display: grid; gap: 3px; }
+
+    .profile-copy span {
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .profile-copy strong {
+      font-size: 1.15rem;
+      font-weight: 500;
+    }
+
+    .profile-arrow {
+      color: var(--accent);
+      font-family: var(--font-sans);
+      font-size: 1.25rem;
+      transition: transform 0.2s ease;
+    }
+
+    footer {
+      margin-top: 62px;
+      padding: 22px 0 32px;
+    }
+
+    @media (max-width: 760px) {
+      .container { padding: 0 24px; }
+      .hero { padding: 52px 0; }
+      .story-list { grid-template-columns: 1fr; gap: 20px; }
+      .film-card { grid-template-columns: 1fr; gap: 20px; padding: 18px; }
+    }
+
+    @media (max-width: 560px) {
+      .container { padding: 0 19px; }
+      header { padding: 20px 0; margin-bottom: 0; }
+      .header-inner { align-items: center; }
+      .site-name { font-size: 1rem; }
+      nav { gap: 15px; font-size: 0.68rem; }
+      #themeBtn { display: none; }
+      .hero { padding: 48px 0; }
+      .hero h1 { font-size: clamp(3.45rem, 15vw, 5rem); }
+      .work-section { padding-top: 54px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 14px; }
+      .story-list { grid-template-columns: 1fr; }
+      .story-item, .story-upcoming { min-height: 0; padding: 22px; }
+      .story-thumb { aspect-ratio: 16 / 9; margin-bottom: 16px; }
+      .story-meta { font-size: 0.66rem; letter-spacing: 0.06em; }
+      .story-excerpt { min-height: 0; }
+      footer { margin-top: 44px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <div class="header-inner">
+        <a class="site-name" id="headerName" href="#">Naveen Parameswaran</a>
+        <nav>
+          <a id="navStories" class="active" href="#writing">Writings</a>
+          <a id="navFilms" href="#films">Short Films</a>
+          <a id="navProfiles" href="#profiles">Connect</a>
+          <button type="button" id="themeBtn" title="Switch reading theme">Night</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ================= HOME: STORIES LIST ================= -->
+    <main id="viewHome">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="hero-tagline">Stories <em>become</em> cinema.</p>
+          <p class="eyebrow">Writer · Short stories · Short films</p>
+          <h1>Naveen<br><em>Parameswaran</em></h1>
+          <div class="intro">
+            <p id="introText"></p>
+          </div>
+          <div class="hero-actions">
+            <a class="primary-link" id="heroExploreBtn" href="#writing">Explore writing <span aria-hidden="true">→</span></a>
+            <a class="text-link" id="heroConnectBtn" href="#profiles">Connect <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="work-section" id="writing">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker"></p>
+            <h2>Short stories</h2>
+          </div>
+          <div class="lang-pill-group" id="listLangSwitch" role="group" aria-label="Story card language">
+            <button type="button" class="lang-pill-btn active" data-lang="ml">മലയാളം</button>
+            <button type="button" class="lang-pill-btn" data-lang="en">English</button>
+          </div>
+        </div>
+        <div id="filterBar" class="filters"></div>
+        <div id="storyList" class="story-list"></div>
+      </section>
+
+      <section class="films-section" id="films">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Screen Works</p>
+            <h2>Short films</h2>
+          </div>
+          <p class="section-note"></p>
+        </div>
+        <div id="filmList" class="film-list"></div>
+      </section>
+
+      <section class="profiles-section" id="profiles">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Connect</p>
+            <h2>Find me</h2>
+          </div>
+          <p class="section-note">For story conversations or collaborations, find me on Instagram.</p>
+        </div>
+        <div class="profile-grid" id="profileCards"></div>
+      </section>
+    </main>
+
+    <!-- ================= STORY READER VIEW ================= -->
+    <article id="viewReader" class="hidden">
+      <div class="reader-top-bar">
+        <a class="back-link" id="readerBackTop" href="#" style="margin-bottom:0;">← All Stories</a>
+        <div class="lang-pill-group hidden" id="readerLangSwitch" role="group" aria-label="Read story in">
+          <button type="button" class="lang-pill-btn" data-lang="ml">മലയാളം</button>
+          <button type="button" class="lang-pill-btn" data-lang="en">English</button>
+        </div>
+      </div>
+
+      <div class="article-header">
+        <div class="story-meta" id="readerMeta"></div>
+        <h1 class="article-title" id="readerTitle"></h1>
+        <p class="article-logline" id="readerLogline"></p>
+      </div>
+
+      <figure class="reader-cover hidden" id="readerCover">
+        <img id="readerCoverImg" src="" alt="" />
+      </figure>
+
+      <div class="article-body" id="readerBody"></div>
+
+      <div class="article-footer">
+        <a class="back-link" id="readerBackBottom" href="#" style="margin:0;">← Back to all stories</a>
+        <button type="button" class="copy-btn" id="copyLinkBtn">Copy Story Link</button>
+      </div>
+    </article>
+
+    <!-- FOOTER -->
+    <footer>
+      <span id="footerCopy"></span>
+      <span>NP</span>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+    "use strict";
+
+    /* ============================================================
+       === 1. EDIT YOUR PROFILE HERE ===
+       ============================================================ */
+    const PROFILE = {
+      name: "Naveen Parameswaran",
+//      intro: "I write character-led stories in Malayalam and English—rooted in everyday life, with an eye for moments that could become cinema.",
+      links: [
+        { label: "Instagram", handle: "@stories.ofnaveen", url: "https://www.instagram.com/stories.ofnaveen/" },
+        { label: "Instagram", handle: "@life.ofnaveen", url: "https://www.instagram.com/life.ofnaveen/" }
+]
+    
+    };
+
+    /* ============================================================
+       === 2. ADD SHORT FILMS HERE ===
+       ============================================================ */
+    const FILMS = [
+      {
+        id: "kattanchaya",
+        title: "കട്ടൻചായ (The Black Tea)",
+        type: "Short Film",
+        language: "Malayalam",
+        role: "Narrative & Direction",
+        videoSrc: "assets/kattanchaya.mp4",
+        youtubeId: "DHaDDsYy9HY",
+        youtubeUrl: "https://youtu.be/DHaDDsYy9HY?si=Vyc3JbSJUkgaADpA",
+        description: "A Malayalam narrative short film where a glass of black tea (kattanchaya) narrates human emotions and everyday moments inside a college canteen—reminding viewers that college life is meant to be enjoyed."
+      }
+    ];
+
+    /* ============================================================
+       === 3. ADD NEW STORIES HERE ===
+       To add a new story:
+       1. Copy one { ... } block below.
+       2. Paste it at the top of the STORIES list.
+       3. Change id (no spaces), title, date, category, language,
+          excerpt, and write your story inside the backticks (` `).
+       4. Leave an empty line between paragraphs.
+          Use --- on its own line for a scene break (• • •).
+       ============================================================ */
+    const STORIES = [
+      {
+        id: "ini-engottu",
+        date: "December 2026",
+        category: "Short Story",
+        language: "Malayalam & English",
+        thumbnail: "images/where-to-next.jpg",
+        thumbnailAlt: "Mridul and Meera walking hand-in-hand with five-year-old Nila along the coastal road at Dhanushkodi",
+        translations: {
+          ml: {
+            title: "ഇനി എങ്ങോട്ട്…?",
+            languageLabel: "Malayalam",
+            excerpt: "ഒരു ക്രിസ്മസ് ദിനത്തിൽ പഴയ ഓർമ്മകൾ പുതുക്കാൻ അനാഥാലയത്തിലെത്തുന്ന മൃദുലും മീരയും. അവിടെവെച്ച് അവർ കണ്ടുമുട്ടുന്ന 'നില' എന്ന പെൺകുട്ടിയും, ധനുഷ്കോടിയിലേക്കുള്ള അവളുടെ വലിയൊരു ആഗ്രഹവും…",
+            content: `
+എല്ലാവരോടും യാതൊരു മടിയും കൂടാതെ സംസാരിക്കാനും അവരെല്ലാവരെയും പരിചയപ്പെടാനും താല്പര്യമുള്ള ഒരു കുട്ടിയാണ് നില. ജീവിതത്തിൽ അവൾ അനാഥയാണ്. സിസ്റ്റർമാർ നടത്തുന്ന അനാഥാലയത്തിലാണ് അവൾ താമസിക്കുന്നത്. അനാഥയാണെങ്കിലും അവൾക്ക് അതിനെക്കുറിച്ച് ചിന്തിച്ച് ദുഃഖിക്കുന്നതിൽ താല്പര്യമില്ല. ഒരു ദിവസം തനിക്ക് എല്ലാ സ്ഥലത്തും പോകണം, ജീവിതം അനുഭവിച്ചറിയണം എന്ന ഒരു കാഴ്ചപ്പാടിലാണ് അവൾ ജീവിക്കുന്നത്.
+
+അങ്ങനെയുള്ള സമയത്ത്, ഒരു ക്രിസ്മസ് ദിനത്തിലാണ് മൃദുലും ഭാര്യ മീരയും അവിടേക്ക് വരുന്നത്. അവിടെ വളർന്ന മൃദുൽ ഇപ്പോൾ ഒരു സൈക്കോളജിസ്റ്റാണ്; മീര എൻജിനീയറും. ഇരുവരും യാത്രകളെ ഒരുപാട് സ്നേഹിക്കുന്നവരാണ്. ഇത്തവണത്തെ ക്രിസ്മസ് മൃദുൽ വളർന്ന അനാഥാലയത്തിലെ കുട്ടികൾക്കൊപ്പം ആഘോഷിക്കാനും അവർക്ക് സമ്മാനങ്ങൾ നൽകാനും പോകാമെന്നത് മീരയുടെ തീരുമാനമായിരുന്നു. അങ്ങനെ തന്റെ പഴയ ഓർമ്മകൾ പുതുക്കാൻ കൂടിയായി മൃദുൽ മീരയോടൊപ്പം അവിടെയെത്തി.
+
+സിസ്റ്റർ ത്രേസ്സി അവരെ കണ്ടയുടൻ ഒന്ന് പുഞ്ചിരിച്ചുകൊണ്ട് പറഞ്ഞു, "അല്ല, ആരാണ് ഈ ക്രിസ്മസ് ദിനത്തിൽ വന്നിരിക്കുന്നത്! നിങ്ങൾക്ക് രണ്ടുപേർക്കും സുഖം തന്നെയല്ലേ?"
+
+മൃദുൽ സിസ്റ്ററിനോട് പറഞ്ഞു, "അതെ സിസ്റ്റർ, ഞങ്ങൾ ഒന്ന് ഇങ്ങോട്ട് ഇറങ്ങിയതാണ്. കുറച്ചായില്ലേ ഞാൻ ഇങ്ങോട്ടൊക്കെ ഒന്ന് വന്നിട്ട്. ഈ ക്രിസ്മസ് കുട്ടികൾക്കൊപ്പം ആഘോഷിക്കാനും അവർക്ക് കുറച്ച് സമ്മാനങ്ങളൊക്കെ കൊടുക്കാനും മീരയ്ക്ക് വലിയ നിർബന്ധമായിരുന്നു."
+
+"അതിനെന്താ, ഇത് ഇപ്പോഴും നിന്റെ വീട് കൂടെയല്ലേ?"
+
+മൃദുൽ ഒന്ന് ചുറ്റും നോക്കി പഴയ കാര്യങ്ങളെല്ലാം ഓർത്ത ശേഷം പറഞ്ഞു, "ഒന്നിനും ഒരു മാറ്റവുമില്ല… എല്ലാം പഴയതുപോലെ. സിസ്റ്ററേ, ഞാൻ ഒന്ന് എല്ലാവരെയും കണ്ടോട്ടെ."
+
+സിസ്റ്റർ അവരെ അകത്തേക്ക് കൂട്ടിക്കൊണ്ടുപോയി. കൊണ്ടുവന്ന ക്രിസ്മസ് സമ്മാനങ്ങളെല്ലാം കുട്ടികൾക്ക് വിതരണം ചെയ്ത ശേഷം, മൃദുലും മീരയും അവരോടൊപ്പം ഇരുന്ന് തങ്ങളുടെ യാത്രാനുഭവങ്ങൾ പങ്കുവെച്ചു. ആ കൂട്ടത്തിൽ മൃദുൽ പറഞ്ഞു, "ഞാൻ പോയതിൽ എന്റെ ജീവിതത്തിൽ മറക്കാൻ പറ്റാത്ത ഒരു സ്ഥലമുണ്ട്; അതാണ് ധനുഷ്കോടി."
+
+ഇത് കേട്ടയുടൻ അവിടെയിരുന്ന കുട്ടികളിൽ നിന്ന് നില എഴുന്നേറ്റു. അതെ, ധനുഷ്കോടി നിലയുടെ ആഗ്രഹങ്ങളിലുള്ള സ്ഥലങ്ങളിൽ ഒന്നായിരുന്നു. അവൾ ആ സ്ഥലത്തെപ്പറ്റി ഒരുപാട് കേട്ടിരുന്നു. അവൾ ചോദിച്ചു, "എന്നെ ഒരു പ്രാവശ്യം അവിടെ കൊണ്ടുപോകുമോ?"
+
+ഇത് കേട്ട മൃദുൽ അവളെ ഒന്ന് നോക്കി പുഞ്ചിരിച്ചു. അവൻ പറഞ്ഞു, "അതിനെന്താ, ഞങ്ങൾ കൊണ്ടുപോകാം."
+
+ഇത് കേട്ട അവൾക്ക് ഭയങ്കര സന്തോഷമായി. ഉടൻതന്നെ അടുത്ത ചോദ്യവും വന്നു, "എപ്പോഴാണ് കൊണ്ടുപോകുക?"
+
+എന്ത് പറയണമെന്നറിയാതെ മൃദുൽ പറഞ്ഞു, "ഉടൻതന്നെ…"
+
+ഇത് കേട്ട് അവൾ വളരെയധികം സന്തോഷവതിയായി.
+
+തങ്ങളുടെ അനുഭവങ്ങളെല്ലാം പങ്കുവെച്ചതിന് ശേഷം കുട്ടികളെല്ലാം കളിക്കാൻ വേണ്ടി പോയി.
+
+"ആരാ സിസ്റ്ററേ ആ കുട്ടി?" മൃദുൽ നിലയെ നോക്കി നിൽക്കെ സിസ്റ്ററോട് ചോദിച്ചു.
+
+"അവളോ, അത് നില."
+
+"നിലയോ? അതെന്താ അങ്ങനെ ഒരു പേര്?"
+
+"അവൾ ഒരു പ്രത്യേക സ്വഭാവക്കാരിയാണ് മോനേ. അവൾക്ക് എന്താണോ തോന്നിയത്, അത് അവൾ അപ്പോൾ തന്നെ പറയും; ഇപ്പോൾ മോനോട് ചോദിച്ചതുപോലെ. പിന്നെ അവളുടെ പേര്—അവൾക്ക് കാഴ്ചശക്തിയില്ല മോനേ. അവൾ തന്നെ അവളുടെ പേര് 'നില' എന്ന് പറഞ്ഞതാണ്. കാരണം ചോദിച്ചപ്പോൾ അവൾ പറഞ്ഞു, 'ഇരുട്ടാണെങ്കിലും നിലാവുണ്ടെങ്കിൽ ആ വെളിച്ചം ഒരു മനുഷ്യനെ നടന്നു മുന്നേറാൻ സഹായിക്കുന്നത് പോലെ, എനിക്ക് കാഴ്ചയില്ലെങ്കിലും എന്റെ ജീവിതം ഇരുട്ടാണെങ്കിലും ഞാൻ അതിൽ പ്രകാശം കണ്ടെത്തും.'"
+
+ഇത് കേട്ട മൃദുലും മീരയും ഒന്ന് പുഞ്ചിരിച്ചു. മാനസികമായി തയ്യാറാകാത്തതുകൊണ്ട് അവർ ഇതുവരെ കുട്ടികളെക്കുറിച്ച് ചിന്തിച്ചിരുന്നില്ല. പക്ഷേ, നിലയെ കണ്ട നിമിഷം മുതൽ മീരയുടെ ഉള്ളിൽ എന്തോ ഒരു മാറ്റം സംഭവിച്ചിരുന്നു. അല്പം മാറിനിന്ന് മീര മൃദുലിനോട് പതിയെ പറഞ്ഞു, "മൃദുലേ, നിന്നെ ആദ്യമായി കണ്ടപ്പോൾ ഉള്ളിൽ തോന്നിയ അതേയൊരു ആത്മബന്ധം എനിക്ക് നിലയെ കണ്ടപ്പോഴും തോന്നി. നമ്മുടെ ആദ്യത്തെ കുഞ്ഞായി അവളെ കൂടെ കൂട്ടിയാലോ?"
+
+മൃദുലിന്റെ മുഖത്ത് നിറഞ്ഞ പുഞ്ചിരി വിടർന്നു. അവന്റെ മനസ്സിലും അതേ ആഗ്രഹമായിരുന്നു. ഇരുവരും ഒരുമിച്ച് സിസ്റ്ററിന്റെ അടുത്തേക്ക് ചെന്നു.
+
+മൃദുൽ സിസ്റ്ററോട് ചോദിച്ചു, "സിസ്റ്ററേ, ഞങ്ങൾ അവളെ ദത്തെടുക്കട്ടെ? ഞങ്ങളുടെ ആദ്യത്തെ കുഞ്ഞായി."
+
+"അത് പിന്നെ മോനേ…"
+
+"സിസ്റ്റർ ഒന്നും കൊണ്ടും പേടിക്കണ്ട, ഞാനും ഇവിടെ വളർന്നവനല്ലേ."
+
+അവരുടെ നല്ല മനസ്സറിയാവുന്ന സിസ്റ്റർ, നിയമപരമായ നടപടികളെല്ലാം പൂർത്തിയാക്കി അവളെ ദത്തെടുക്കാൻ സമ്മതം നൽകി.
+
+അങ്ങനെ എല്ലാ നടപടികളും പൂർത്തിയായ ദിവസം വൈകുന്നേരം മൃദുലും മീരയും നിലയുടെ റൂമിലേക്ക് ചെന്നു.
+
+"നില, നമുക്ക് പോകാമല്ലേ?"
+
+ഇത് കേട്ട നില സന്തോഷത്തോടെ എല്ലാവരോടും യാത്ര പറഞ്ഞ് അവിടെനിന്നും അവരുടെ കൈകൾ പിടിച്ച് ഇറങ്ങി.
+
+പിറ്റേദിവസം രാവിലെ അവർ അഗ്നിതീർത്ഥം എന്ന സ്ഥലത്തെത്തി. അവിടെനിന്നും അവർ ധനുഷ്കോടിയിലേക്കുള്ള വാനിൽ കയറി. ഒരു വശത്ത് ആർത്തിരമ്പുന്ന ഇന്ത്യൻ മഹാസമുദ്രവും മറുവശത്ത് ശാന്തമായി അലയടിക്കുന്ന ബംഗാൾ ഉൾക്കടലും അവൾ ആസ്വദിക്കുന്നത് മൃദുലും മീരയും കണ്ടു. അവളുടെ മുഖത്തെ ആ പുഞ്ചിരി അവരും ആസ്വദിച്ചു. അങ്ങനെ അവർ ഇന്ത്യയുടെ ഒരറ്റമായ ധനുഷ്കോടിയിലെ അരിച്ചൽമുന എന്ന സ്ഥലത്തെത്തി. അവിടെ ഇറങ്ങിയ ശേഷം എല്ലാം അവർ അവൾക്ക് പറഞ്ഞുകൊടുത്തു. അതെല്ലാം അവൾ സ്പർശിച്ചും അനുഭവിച്ചും അറിഞ്ഞു.
+
+ആൺകടലായ ഇന്ത്യൻ മഹാസമുദ്രത്തിന്റെയും പെൺകടലായ ബംഗാൾ ഉൾക്കടലിന്റെയും നടുവിലെ പാതയിലൂടെ തിരികെ നടക്കുമ്പോൾ, തന്നോട് സിസ്റ്റർ ചോദിച്ച ഒരു കാര്യത്തെപ്പറ്റി മൃദുൽ ഓർത്തു…
+
+"മൃദുലേ, എനിക്ക് മനസ്സിലാകാത്തത് കാഴ്ചയില്ലാത്ത ഇവൾക്ക് എന്താണ് ഈ സ്ഥലങ്ങളിൽ പോകാനുള്ള ഇത്ര ആഗ്രഹം എന്നാണ്."
+
+മൃദുൽ ഒരു ചെറുചിരിയോടെ സിസ്റ്ററോട് പറഞ്ഞിരുന്നു, "കാണുന്നത് മാത്രമല്ല സിസ്റ്റർ, അനുഭവിച്ചറിയുന്നത് കൂടെയാണ് ജീവിതയാത്രകൾ. അവൾക്ക് കാണാൻ സാധിക്കുന്നില്ല എന്നത് നമ്മുടെ ചിന്തയാണ്. അവൾ അവളുടെ ഭാവനയിൽ എല്ലാം കാണുന്നുണ്ട്. അവളുടെ ഓരോ അനുഭവങ്ങളും അവളുടെ ഭാവനയിലെ ലോകത്തെ അവളുടെ ജീവിതമാക്കും, അവളുടെ ലോകമാക്കും…"
+
+ശേഷം മീരയ്‌ക്കൊപ്പം ആ കുഞ്ഞിന്റെ കൈ പിടിച്ചു നടക്കവേ, അവളുടെ ഇളംചിരി തുളുമ്പുന്ന മുഖത്തേക്ക് നോക്കി അവൻ ചോദിച്ചു,
+
+"ഇനി എങ്ങോട്ട്…?"
+            `
+          },
+          en: {
+            title: "Where to Next…?",
+            languageLabel: "English",
+            excerpt: "On Christmas Day, Mridul and Meera visit the orphanage where he grew up to relive old memories. There, they meet a young girl named Nila—and discover her cherished dream of visiting Dhanushkodi…",
+            content: `
+Nila is a cheerful young girl who loves talking to everyone without the slightest hesitation and getting to know them all. She is an orphan, living in an orphanage run by nuns. Yet, she has no interest in dwelling on her sorrow. She lives with a simple outlook: one day, she wants to visit every place and truly experience life.
+
+It was on one such Christmas Day that Mridul and his wife, Meera, arrived there. Mridul, who had grown up in that very orphanage, was now a psychologist, and Meera was an engineer. Both of them loved to travel. It had been Meera’s idea to spend this Christmas with the children at Mridul's old orphanage and bring them gifts. So Mridul came along with her, also hoping to revisit his old memories.
+
+As soon as Sister Thressy saw them, she smiled and said, "Well, look who’s here on Christmas Day! Are you both doing well?"
+
+"Yes, Sister," Mridul replied. "We just thought we'd drop by. It’s been a while since I last visited. Meera was really keen on celebrating Christmas with the children and bringing them a few gifts."
+
+"Why not? This is still your home, too, isn't it?"
+
+Mridul looked around, taking in all the old memories, and said, "Nothing has changed… everything is just the way it used to be. Sister, let me go say hello to everyone."
+
+Sister Thressy led them inside. After handing out the Christmas gifts to the children, Mridul and Meera sat down with them and shared stories from their travels. Along the way, Mridul said, "Of all the places I’ve been, there is one I can never forget—Dhanushkodi."
+
+The moment she heard this, Nila stood up from among the children. Yes, Dhanushkodi was one of the places on Nila’s wish list. She had heard so much about it. She asked, "Will you take me there once?"
+
+Hearing this, Mridul looked at her and smiled. "Of course," he said. "We will take you."
+
+Nila lit up with joy. Immediately, her next question followed: "When will you take me?"
+
+Not quite sure what to say, Mridul replied, "Very soon…"
+
+That made her overjoyed.
+
+After they finished sharing their stories, all the children ran off to play.
+
+"Sister, who is that little girl?" Mridul asked, watching Nila from where he stood.
+
+"Her? That’s Nila."
+
+"Nila? Why such a name?"
+
+"She has a very special spirit, son. Whatever comes to her mind, she says it right away—just like she asked you a moment ago. And as for her name… she has no eyesight, son. She chose the name 'Nila'—moonlight—herself. When we asked her why, she said, 'Even in the dark, if there is moonlight, that light helps a person walk forward. Even though I cannot see and my life is in darkness, I will find light within it.'"
+
+Hearing this, Mridul and Meera exchanged a gentle smile. Because they hadn't felt mentally ready yet, they had never planned on having children so far. Yet, from the moment she saw Nila, something had shifted inside Meera. Stepping slightly aside, Meera whispered to Mridul, "Mridul, that same deep bond I felt in my heart the very first time I saw you—I felt it the moment I saw Nila. Shall we bring her home as our first child?"
+
+A bright smile spread across Mridul’s face. The exact same wish had been growing in his heart, too. Together, they walked over to Sister Thressy.
+
+"Sister," Mridul asked, "may we adopt her? As our first child."
+
+"Well, son, that’s…"
+
+"Sister, you don’t have to worry about a thing. I grew up right here, didn't I?"
+
+Knowing the goodness in their hearts, Sister Thressy agreed to let them adopt her once all the legal formalities were completed.
+
+On the evening all the formalities were finally done, Mridul and Meera walked to Nila’s room.
+
+"Nila, shall we go?"
+
+Hearing this, Nila happily said her goodbyes to everyone, took their hands, and stepped out with them.
+
+The next morning, they reached Agni Theertham. From there, they boarded a van heading to Dhanushkodi. As the roaring Indian Ocean surged on one side and the calm Bay of Bengal gently lapped on the other, Mridul and Meera watched her soak in every moment—and they, in turn, cherished the smile glowing on her face. Soon, they arrived at Arichal Munai in Dhanushkodi, the very tip of India. Once they got down, they described everything around them to her, and she took it all in through touch and feeling.
+
+As they walked back along the narrow stretch of road between the Indian Ocean and the Bay of Bengal—known locally as the male sea and the female sea—Mridul remembered something Sister Thressy had once asked him…
+
+"Mridul, what I don’t understand is why a girl who cannot see has such a deep desire to visit all these places."
+
+With a soft smile, Mridul had told her, "Life’s journeys aren't just about seeing, Sister; they are also about feeling and experiencing. Saying she cannot see is only how we think of it. She sees everything in her imagination. Every experience she has will turn the world in her imagination into her life—into her very own world…"
+
+Walking alongside Meera while holding the little girl’s hand, he looked down at Nila’s face brimming with a gentle smile and asked,
+
+"Where to next…?"
+
+— Naveen Parameswaran
+            `
+          }
+        }
+      }
+    ];
+
+    const UPCOMING_STORY = {
+      meta: "Coming Soon · Next Story",
+      thumbnail: "images/ninavoru-parvai.jpg",
+      thumbnailAlt: "Back-side view of a South Indian college boy and girl in uniform walking together under one umbrella inside a rainy college campus courtyard",
+      ml: {
+        title: "നിനവൊരു പാർവൈ",
+        subtitle: "ഉടൻ വരുന്നു…"
+      },
+      en: {
+        title: "A Glimpse of Memory",
+        subtitle: "Coming soon…"
+      }
+    };
+
+    /* ============================================================
+       === SITE LOGIC (You don't need to edit below this line) ===
+       ============================================================ */
+    function deepFreeze(obj) {
+      if (obj && typeof obj === "object" && !Object.isFrozen(obj)) {
+        Object.freeze(obj);
+        Object.keys(obj).forEach(key => deepFreeze(obj[key]));
+      }
+      return obj;
+    }
+
+    deepFreeze(PROFILE);
+    deepFreeze(FILMS);
+    deepFreeze(STORIES);
+    deepFreeze(UPCOMING_STORY);
+
+    function storageGet(key, allowed, fallback) {
+      try {
+        const val = localStorage.getItem(key);
+        return allowed.includes(val) ? val : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function storageSet(key, val) {
+      try {
+        localStorage.setItem(key, val);
+      } catch {
+        /* Ignore storage errors in restricted contexts */
+      }
+    }
+
+    function isSafeUrl(url, allowRelative = false) {
+      if (typeof url !== "string" || !url.trim()) return false;
+      const trimmed = url.trim();
+      if (allowRelative && /^[a-zA-Z0-9_.\-/]+$/.test(trimmed) && !trimmed.startsWith("/") && !trimmed.includes("..")) {
+        return true;
+      }
+      try {
+        const parsed = new URL(trimmed);
+        return parsed.protocol === "https:";
+      } catch {
+        return false;
+      }
+    }
+
+    let activeCategory = "All";
+    let currentStoryId = null;
+    let listStoryLang = storageGet("writer_story_lang", ["ml", "en"], "ml");
+    let readerStoryLang = listStoryLang;
+
+    function getStoryVersion(story, lang) {
+      if (story.translations) {
+        return story.translations[lang]
+          || story.translations.ml
+          || story.translations.en
+          || Object.values(story.translations)[0];
+      }
+      return {
+        title: story.title,
+        languageLabel: story.language,
+        excerpt: story.excerpt,
+        content: story.content
+      };
+    }
+
+    function updateLangSwitchUI(containerId, activeLang) {
+      document.querySelectorAll(`#${containerId} .lang-pill-btn`).forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === activeLang);
+      });
+    }
+
+    function setListStoryLang(lang) {
+      if (lang !== "ml" && lang !== "en") return;
+      listStoryLang = lang;
+      readerStoryLang = lang;
+      storageSet("writer_story_lang", lang);
+      updateLangSwitchUI("listLangSwitch", lang);
+      renderStoryList();
+    }
+
+    function setReaderStoryLang(lang) {
+      if ((lang !== "ml" && lang !== "en") || !currentStoryId) return;
+      readerStoryLang = lang;
+      openStory(currentStoryId, false);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function readingTime(text) {
+      const words = text.trim().split(/\s+/).filter(Boolean).length;
+      const mins = Math.max(1, Math.ceil(words / 180));
+      return `${mins} min read`;
+    }
+
+    function formatStoryContent(raw) {
+      return raw
+        .trim()
+        .split(/\n\s*\n/)
+        .map(block => {
+          const clean = block.trim();
+          if (clean === "---") return "<hr>";
+          return `<p>${escapeHtml(clean).replace(/\n/g, "<br>")}</p>`;
+        })
+        .join("");
+    }
+
+    function renderProfile() {
+      document.title = `${PROFILE.name} — Writer & Short Stories`;
+      document.getElementById("headerName").textContent = PROFILE.name;
+      document.getElementById("introText").textContent = PROFILE.intro || "";
+      document.getElementById("footerCopy").textContent = `© ${new Date().getFullYear()} ${PROFILE.name}`;
+
+      document.getElementById("profileCards").innerHTML = PROFILE.links
+        .filter(link => isSafeUrl(link.url, false))
+        .map(link => `
+          <a class="profile-card" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer nofollow">
+            <span class="profile-mark" aria-hidden="true">IG</span>
+            <span class="profile-copy">
+              <span>Connect on ${escapeHtml(link.label)}</span>
+              <strong>${escapeHtml(link.handle || link.label)}</strong>
+            </span>
+            <span class="profile-arrow" aria-hidden="true">↗</span>
+          </a>
+        `)
+        .join("");
+    }
+
+    function renderFilms() {
+      const list = document.getElementById("filmList");
+      list.innerHTML = FILMS.map(film => {
+        const ytSafe = isSafeUrl(film.youtubeUrl, false) ? film.youtubeUrl : "#";
+        const ytId = encodeURIComponent(film.youtubeId);
+        return `
+          <article class="film-card">
+            <div class="film-media" id="filmMedia-${escapeHtml(film.id)}">
+              <button type="button" class="film-poster" data-play-film="${escapeHtml(film.id)}" aria-label="Play ${escapeHtml(film.title)}">
+                <img data-fallback-src="https://img.youtube.com/vi/${ytId}/hqdefault.jpg"
+                     src="https://img.youtube.com/vi/${ytId}/maxresdefault.jpg"
+                     alt="${escapeHtml(film.title)} thumbnail" loading="lazy" />
+                <span class="film-play-badge" aria-hidden="true">▶</span>
+              </button>
+            </div>
+            <div class="film-info">
+              <div class="story-meta">${escapeHtml(film.type)} · ${escapeHtml(film.language)} · ${escapeHtml(film.role)}</div>
+              <h3 class="film-title">${escapeHtml(film.title)}</h3>
+              <p class="film-desc">${escapeHtml(film.description)}</p>
+              <div class="film-actions">
+                <button type="button" class="film-play-btn" data-play-film="${escapeHtml(film.id)}">▶ Watch film</button>
+                <a class="film-yt-link" href="${escapeHtml(ytSafe)}" target="_blank" rel="noopener noreferrer nofollow">Open on YouTube <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      list.querySelectorAll("img[data-fallback-src]").forEach(img => {
+        img.addEventListener("error", () => {
+          if (img.dataset.fallbackUsed) return;
+          img.dataset.fallbackUsed = "1";
+          img.src = img.dataset.fallbackSrc;
+        });
+      });
+    }
+
+    function playFilm(id) {
+      const film = FILMS.find(f => f.id === id);
+      const box = document.getElementById(`filmMedia-${id}`);
+      if (!film || !box) return;
+      if (film.videoSrc && isSafeUrl(film.videoSrc, true)) {
+        box.innerHTML = "";
+        const video = document.createElement("video");
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        video.preload = "auto";
+        video.setAttribute("aria-label", film.title);
+        const source = document.createElement("source");
+        source.src = film.videoSrc;
+        source.type = "video/mp4";
+        video.appendChild(source);
+        box.appendChild(video);
+        return;
+      }
+      if (/^[a-zA-Z0-9_-]{6,20}$/.test(film.youtubeId)) {
+        box.innerHTML = "";
+        const iframe = document.createElement("iframe");
+        iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(film.youtubeId)}?autoplay=1&rel=0`;
+        iframe.title = film.title;
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        iframe.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allowFullscreen = true;
+        box.appendChild(iframe);
+      }
+    }
+
+    function setActiveNav(activeId) {
+      ["navStories", "navFilms", "navProfiles"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("active", id === activeId);
+      });
+    }
+
+    function renderFilters() {
+      const categories = ["All", ...new Set(STORIES.map(s => s.category))];
+      const bar = document.getElementById("filterBar");
+      if (categories.length <= 2) {
+        bar.classList.add("hidden");
+        return;
+      }
+      bar.classList.remove("hidden");
+      bar.innerHTML = categories.map(cat => `
+        <button type="button" class="filter-btn ${cat === activeCategory ? 'active' : ''}" data-filter="${escapeHtml(cat)}">
+          ${escapeHtml(cat)}
+        </button>
+      `).join("");
+    }
+
+    function setFilter(cat) {
+      activeCategory = cat;
+      renderFilters();
+      renderStoryList();
+    }
+
+    function renderStoryList() {
+      const list = document.getElementById("storyList");
+      const filtered = activeCategory === "All"
+        ? STORIES
+        : STORIES.filter(s => s.category === activeCategory);
+
+      const publishedCards = filtered.map(story => {
+        const version = getStoryVersion(story, listStoryLang);
+        const langMeta = story.translations ? story.language : (version.languageLabel || story.language);
+        const safeThumb = isSafeUrl(story.thumbnail, true) ? story.thumbnail : "";
+        return `
+          <a class="story-item" href="#story/${encodeURIComponent(story.id)}" data-story-id="${escapeHtml(story.id)}">
+            ${safeThumb ? `<div class="story-thumb"><img src="${escapeHtml(safeThumb)}" alt="${escapeHtml(story.thumbnailAlt || version.title)}" loading="lazy" /></div>` : ""}
+            <div class="story-meta">${escapeHtml(story.date)} · ${escapeHtml(langMeta)} · ${readingTime(version.content)}</div>
+            <h2 class="story-title">${escapeHtml(version.title)}</h2>
+            <p class="story-excerpt">${escapeHtml(version.excerpt)}</p>
+            <span class="read-more">Read story →</span>
+          </a>
+        `;
+      }).join("");
+
+      const upcomingCopy = UPCOMING_STORY[listStoryLang] || UPCOMING_STORY.en;
+      const safeUpcomingThumb = isSafeUrl(UPCOMING_STORY.thumbnail, true) ? UPCOMING_STORY.thumbnail : "";
+      const upcomingCard = `
+        <div class="story-upcoming" aria-label="${escapeHtml(UPCOMING_STORY.meta)}: ${escapeHtml(upcomingCopy.title)}">
+          ${safeUpcomingThumb ? `<div class="story-thumb"><img src="${escapeHtml(safeUpcomingThumb)}" alt="${escapeHtml(UPCOMING_STORY.thumbnailAlt || upcomingCopy.title)}" loading="lazy" /></div>` : ""}
+          <div class="story-meta">${escapeHtml(UPCOMING_STORY.meta)}</div>
+          <h2 class="story-title">${escapeHtml(upcomingCopy.title)}</h2>
+          <p class="story-excerpt">${escapeHtml(upcomingCopy.subtitle)}</p>
+        </div>
+      `;
+
+      list.innerHTML = publishedCards + upcomingCard;
+    }
+
+    function openStory(id, updateHash = true) {
+      const story = STORIES.find(s => s.id === id);
+      if (!story) {
+        navigateHome();
+        return;
+      }
+      if (currentStoryId !== id) {
+        readerStoryLang = listStoryLang;
+      }
+      currentStoryId = id;
+      const version = getStoryVersion(story, readerStoryLang);
+      const hasMultiLang = Boolean(story.translations && Object.keys(story.translations).length > 1);
+      const langSwitch = document.getElementById("readerLangSwitch");
+      langSwitch.classList.toggle("hidden", !hasMultiLang);
+      if (hasMultiLang) {
+        updateLangSwitchUI("readerLangSwitch", readerStoryLang);
+      }
+
+      document.getElementById("readerMeta").textContent =
+        `${story.date} · ${story.category} · ${version.languageLabel || story.language} · ${readingTime(version.content)}`;
+      document.getElementById("readerTitle").textContent = version.title;
+      document.getElementById("readerLogline").textContent = version.excerpt;
+      const coverEl = document.getElementById("readerCover");
+      const coverImg = document.getElementById("readerCoverImg");
+      if (story.thumbnail && isSafeUrl(story.thumbnail, true)) {
+        coverImg.src = story.thumbnail;
+        coverImg.alt = story.thumbnailAlt || version.title;
+        coverEl.classList.remove("hidden");
+      } else {
+        coverImg.removeAttribute("src");
+        coverImg.alt = "";
+        coverEl.classList.add("hidden");
+      }
+      document.getElementById("readerBody").innerHTML = formatStoryContent(version.content);
+      document.getElementById("copyLinkBtn").textContent = "Copy Story Link";
+
+      showOnly("viewReader");
+      setActiveNav("navStories");
+      document.title = `${version.title} — ${PROFILE.name}`;
+      if (updateHash) history.pushState(null, "", `#story/${encodeURIComponent(id)}`);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function navigateHome(updateHash = true) {
+      showOnly("viewHome");
+      setActiveNav("navStories");
+      document.title = `${PROFILE.name} — Writer & Short Stories`;
+      if (updateHash) history.pushState(null, "", "#");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function navigateHomeSection(sectionId, updateHash = true) {
+      const target = document.getElementById(sectionId);
+      if (!target) return;
+      showOnly("viewHome");
+      const navMap = {
+        writing: "navStories",
+        films: "navFilms",
+        profiles: "navProfiles"
+      };
+      setActiveNav(navMap[sectionId] || "navStories");
+      document.title = `${PROFILE.name} — Writer & Short Stories`;
+      if (updateHash) history.pushState(null, "", `#${sectionId}`);
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function showOnly(viewId) {
+      ["viewHome", "viewReader"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+    }
+
+    function copyStoryLink() {
+      const btn = document.getElementById("copyLinkBtn");
+      if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
+        btn.textContent = "Copy from address bar";
+        setTimeout(() => { btn.textContent = "Copy Story Link"; }, 2200);
+        return;
+      }
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        btn.textContent = "Link Copied ✓";
+        setTimeout(() => { btn.textContent = "Copy Story Link"; }, 2000);
+      }).catch(() => {
+        btn.textContent = "Copy from address bar";
+        setTimeout(() => { btn.textContent = "Copy Story Link"; }, 2200);
+      });
+    }
+
+    function toggleTheme() {
+      const isNight = document.body.classList.toggle("night");
+      document.getElementById("themeBtn").textContent = isNight ? "Day" : "Night";
+      storageSet("writer_theme", isNight ? "night" : "day");
+    }
+
+    function handleRoute() {
+      const hash = window.location.hash;
+      if (hash === "#writing" || hash === "#films" || hash === "#profiles") {
+        navigateHomeSection(hash.slice(1), false);
+      } else if (hash.startsWith("#story/")) {
+        const rawId = hash.slice("#story/".length);
+        try {
+          openStory(decodeURIComponent(rawId), false);
+        } catch {
+          navigateHome(false);
+        }
+      } else {
+        navigateHome(false);
+      }
+    }
+
+    function bindEvents() {
+      document.getElementById("headerName").addEventListener("click", e => {
+        e.preventDefault();
+        navigateHome();
+      });
+      document.getElementById("navStories").addEventListener("click", e => {
+        e.preventDefault();
+        navigateHomeSection("writing");
+      });
+      document.getElementById("navFilms").addEventListener("click", e => {
+        e.preventDefault();
+        navigateHomeSection("films");
+      });
+      document.getElementById("navProfiles").addEventListener("click", e => {
+        e.preventDefault();
+        navigateHomeSection("profiles");
+      });
+      document.getElementById("themeBtn").addEventListener("click", toggleTheme);
+
+      document.getElementById("heroExploreBtn").addEventListener("click", e => {
+        e.preventDefault();
+        navigateHomeSection("writing");
+      });
+      document.getElementById("heroConnectBtn").addEventListener("click", e => {
+        e.preventDefault();
+        navigateHomeSection("profiles");
+      });
+
+      document.getElementById("listLangSwitch").addEventListener("click", e => {
+        const btn = e.target.closest(".lang-pill-btn[data-lang]");
+        if (btn) setListStoryLang(btn.dataset.lang);
+      });
+      document.getElementById("readerLangSwitch").addEventListener("click", e => {
+        const btn = e.target.closest(".lang-pill-btn[data-lang]");
+        if (btn) setReaderStoryLang(btn.dataset.lang);
+      });
+
+      document.getElementById("filterBar").addEventListener("click", e => {
+        const btn = e.target.closest(".filter-btn[data-filter]");
+        if (btn) setFilter(btn.dataset.filter);
+      });
+
+      document.getElementById("storyList").addEventListener("click", e => {
+        const card = e.target.closest("a.story-item[data-story-id]");
+        if (card) {
+          e.preventDefault();
+          openStory(card.dataset.storyId);
+        }
+      });
+
+      document.getElementById("filmList").addEventListener("click", e => {
+        const btn = e.target.closest("[data-play-film]");
+        if (btn) playFilm(btn.dataset.playFilm);
+      });
+
+      document.getElementById("readerBackTop").addEventListener("click", e => {
+        e.preventDefault();
+        navigateHome();
+      });
+      document.getElementById("readerBackBottom").addEventListener("click", e => {
+        e.preventDefault();
+        navigateHome();
+      });
+      document.getElementById("copyLinkBtn").addEventListener("click", copyStoryLink);
+    }
+
+    /* ================= INIT ================= */
+    if (storageGet("writer_theme", ["day", "night"], "day") === "night") {
+      document.body.classList.add("night");
+      document.getElementById("themeBtn").textContent = "Day";
+    }
+    bindEvents();
+    renderProfile();
+    updateLangSwitchUI("listLangSwitch", listStoryLang);
+    renderFilters();
+    renderStoryList();
+    renderFilms();
+    handleRoute();
+    window.addEventListener("hashchange", handleRoute);
+    })();
+  </script>
+</body>
+</html>

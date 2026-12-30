@@ -1,0 +1,24 @@
+# Dependencies & Playwright tests
+node_modules/
+playwright-report/
+test-results/
+blob-report/
+playwright/
+tests/
+site.spec.ts
+playwright.config.*
+package*.json
+.github/
+
+# Editor, agent & OS files
+.vscode/
+.agent/
+.DS_Store
+Thumbs.db
+
+# Backups, drafts & temporary files
+*.bak
+*.tmp
+*.log
+*.orig
+*~
